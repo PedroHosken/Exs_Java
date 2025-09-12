@@ -89,10 +89,48 @@ public class Solution {
     public boolean isPalindrome(Node head) {
         // def
         boolean is = true;
-        // percorrer lista
-
+        // percorrer lista até o meio. slow and fast
+        Node slow = head;
+        Node fast = head;
+        // O loop continua enquanto 'fast' e o nó seguinte a ele não forem nulos
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        // chamar lista invertida com proximo nó do meio como cabeça
+        Node reverse = reverseNode(slow.next);
+        // comparar listas
+        for( Node i = head, Node j = reverse; i != null && j != null; i = i.next, j = j.next){
+            
+        }
         // ret
         return is;
+
+    }
+
+    /**
+     * metódo de inverter Lista
+     * objetivo: inverter a lista
+     * 
+     * @param head
+     * @return
+     */
+    public Node reverseNode(Node head) {
+        // def
+        Node future = head;
+        Node prox = head;
+        Node atual = head;
+        // percorrer a lista e ir alterando os vetores
+        while (prox != null) {
+            prox = prox.next;
+            future = prox.next;
+            prox.next = atual;
+            atual.next = null;
+            atual = prox;
+            prox = future;
+        }
+        // return
+        return head;
 
     }
 }
